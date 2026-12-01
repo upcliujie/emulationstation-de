@@ -1,0 +1,12 @@
+[Unit]
+Description=ES-DE frontend
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/es-de
+Restart=no
+
+[Install]
+WantedBy=graphical-session.target

@@ -37,6 +37,7 @@
 
 #include <SDL2/SDL_events.h>
 #include <SDL2/SDL_timer.h>
+#include <SDL2/SDL_version.h>
 
 // TODO: Not needed after moving to SDL3.
 #if !defined(__IOS__)
@@ -583,7 +584,9 @@ int main(int argc, char* argv[])
 
     std::locale::global(std::locale("C"));
 
+#if SDL_VERSION_ATLEAST(2, 0, 22)
     SDL_SetHint(SDL_HINT_APP_NAME, "ES-DE");
+#endif
 
 #if defined(__APPLE__) && !defined(__IOS__)
     // This is a workaround to disable the incredibly annoying save state functionality in

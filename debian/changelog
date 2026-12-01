@@ -1,0 +1,5 @@
+es-de (4.0.0~alpha-1) unstable; urgency=medium
+
+  * Add Debian packaging for the GLES-enabled Linux build.
+
+ -- ES-DE Frontend maintainers <leon.styhre@nw-soft.com>  Tue, 01 Dec 2026 00:00:00 +0000

@@ -1,0 +1,18 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: ES-DE Frontend
+Source: https://git.es-de.org/application/es-de-frontend
+
+Files: *
+Copyright: 2014-2026 Northwestern Software AB and contributors
+License: MIT
+ This package is free software: you can redistribute it and/or modify
+ it under the terms of the MIT License.
+ .
+ This package is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ MIT License for more details.
+ .
+ The full MIT license text is available in the upstream LICENSE file.
+ Third-party components retain their respective licenses; see the
+ upstream licenses/ directory and component notices.

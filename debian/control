@@ -1,0 +1,37 @@
+Source: es-de
+Section: games
+Priority: optional
+Maintainer: ES-DE Frontend maintainers <leon.styhre@nw-soft.com>
+Build-Depends:
+ debhelper (>= 12.10~),
+ cmake,
+ g++,
+ pkg-config,
+ gettext,
+ libasound2-dev,
+ libavcodec-dev,
+ libavfilter-dev,
+ libavformat-dev,
+ libavutil-dev,
+ libbluetooth-dev,
+ libcurl4-openssl-dev,
+ libfreeimage-dev,
+ libfreetype6-dev,
+ libgles2-mesa-dev,
+ libgit2-dev,
+ libharfbuzz-dev,
+ libicu-dev,
+ libpoppler-cpp-dev,
+ libpugixml-dev,
+ libsdl2-dev
+Standards-Version: 4.7.2
+Homepage: https://es-de.org
+Rules-Requires-Root: no
+
+Package: es-de
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: gaming frontend for browsing and launching games
+ ES-DE is a frontend for browsing and launching games from a multi-platform
+ collection. It supports themes, metadata, scraping, and gamepad-oriented
+ navigation.

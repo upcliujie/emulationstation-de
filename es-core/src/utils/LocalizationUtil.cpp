@@ -14,9 +14,14 @@
 #include "resources/ResourceManager.h"
 #include "utils/StringUtil.h"
 
+#include <SDL2/SDL_version.h>
+
+#if SDL_VERSION_ATLEAST(2, 0, 14)
 #include <SDL2/SDL_locale.h>
+#endif
 
 #include <algorithm>
+#include <cstdlib>
 #include <iostream>
 
 #if defined(_WIN64)
@@ -119,6 +124,7 @@ namespace Utils
             else
                 return std::make_pair(localeVector[0], localeVector[1]);
 #else
+#if SDL_VERSION_ATLEAST(2, 0, 14)
             // SDL_GetPreferredLocales() does not seem to always return accurate results
             // on Windows but for all other operating systems we use it.
             SDL_Locale* preferredLocales {SDL_GetPreferredLocales()};
@@ -133,6 +139,31 @@ namespace Utils
 
             SDL_free(preferredLocales);
             return std::make_pair(language, country);
+#else
+            const char* localeName {std::getenv("LC_ALL")};
+            if (localeName == nullptr || localeName[0] == '\0')
+                localeName = std::getenv("LC_MESSAGES");
+            if (localeName == nullptr || localeName[0] == '\0')
+                localeName = std::getenv("LANG");
+
+            if (localeName == nullptr || localeName[0] == '\0')
+                return std::make_pair("en", "US");
+
+            std::string locale {localeName};
+            const size_t suffixPosition {locale.find_first_of(".@")};
+            if (suffixPosition != std::string::npos)
+                locale.erase(suffixPosition);
+            std::replace(locale.begin(), locale.end(), '-', '_');
+
+            const size_t separatorPosition {locale.find('_')};
+            const std::string language {locale.substr(0, separatorPosition)};
+            const std::string country {separatorPosition == std::string::npos ?
+                                           "" :
+                                           locale.substr(separatorPosition + 1)};
+            if (language.empty())
+                return std::make_pair("en", "US");
+            return std::make_pair(language, country);
+#endif
 #endif
         }
 
